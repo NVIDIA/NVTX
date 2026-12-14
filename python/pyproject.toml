@@ -22,7 +22,10 @@ exclude = '''
 '''
 
 [build-system]
-requires = ["setuptools", "wheel", "Cython>=3.1"]
+requires = [
+    "setuptools>=70.1.0",
+    "Cython>=3.1"
+]
 
 [project]
 name = "nvtx"
