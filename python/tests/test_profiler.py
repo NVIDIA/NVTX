@@ -44,3 +44,14 @@ def test_profiler(nvtx_events, profiler):
         verify_registration_events(nvtx_events, domain, message)
         verify_push(nvtx_events, domain, message, None, None, None)
         verify_pop(nvtx_events, domain)
+
+
+@pytest.mark.parametrize("args", [[], ["--no-linenos"]])
+def test_missing_script(args, monkeypatch, capsys):
+    from nvtx.__main__ import main
+
+    monkeypatch.setattr(sys, "argv", ["nvtx", *args])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+    assert "scriptfile" in capsys.readouterr().err

@@ -36,6 +36,8 @@ def main():
     )
 
     options, args = parser.parse_args()
+    if not args:
+        parser.error("a scriptfile is required")
     script_file = args[0]
 
     sys.argv = args
